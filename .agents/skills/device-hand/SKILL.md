@@ -4,8 +4,8 @@ description: >-
   Drive a live Telephort device through MCP with the hand. Use when an agent
   taps, swipes, types, scrolls, or opens an app on a device session. Every
   character, in Play and in an attended app, comes from the on-screen
-  keyboard. A physical model uses the measured Gboard layout. A virtual
-  model measures the keys on its own screen. A swipe, including a date
+  keyboard. Bright uses the Bright Gboard layout. Pixel 6 Pro uses the
+  Pixel layout. Another model measures the keys on its own screen. A swipe, including a date
   wheel, is one finger stroke. A UI dump does not close the keyboard.
   Play Store and Chrome are passages for opening only. Does not create a device.
 compatibility: Any agent with the Telephort MCP session tools.
@@ -68,7 +68,7 @@ Do not press Back while a character is still being typed. Use it to leave a page
 
 Submitting a field is a tap on the checkmark key. That key sits at the bottom right of the keyboard: a light key with a tick on it. Do not send `input keyevent 66`. Do not send Enter by any other call.
 
-On the measured Gboard portrait layout the tick is centered at 496, 1084. The key is about 47×60 around that center. Scale it with `wm size` on another physical screen. Pick the point inside the key, and keep it above the navigation strip. A virtual keyboard can put this key somewhere else. Find the tick on that screen. Do not copy 496, 1084.
+On Bright the tick is centered at 496, 1084. The key is about 47×60 around that center. Scale it with `wm size` on another physical screen of that same layout. Pick the point inside the key, and keep it above the navigation strip. On Pixel 6 Pro the submit key is the arrow in the Pixel table, not this tick. Do not copy 496, 1084 onto Pixel.
 
 Tap it only when the field is ready to submit. While characters are still being typed, leave it.
 
@@ -76,7 +76,7 @@ Tap it only when the field is ready to submit. While characters are still being 
 
 Clearing a field is one tap on the backspace key for each character. That key shows an arrow box with a cross, on the right of the bottom letter row. Do not send `input keyevent 67`, do not send `input keyevent 123`, and do not delete the field in one batch.
 
-On the measured Gboard portrait layout the backspace key is centered at 496, 1004. The key is about 47×60 around that center. Scale it with `wm size` on another physical screen. Pick a new point inside the key for every press, hold it as a key, and wait about 220–520 ms. A virtual keyboard can put this key somewhere else. Find the arrow-box glyph on that screen. Do not copy 496, 1004.
+On Bright the backspace key is centered at 496, 1004. The key is about 47×60 around that center. Scale it with `wm size` on another physical screen of that same layout. Pick a new point inside the key for every press, hold it as a key, and wait about 220–520 ms. On Pixel 6 Pro use the backspace rectangle in the Pixel table. Do not copy 496, 1004 onto Pixel.
 
 Tap once for each character that has to go. Stop when those characters are gone. A dump does not close the keyboard. If it is already closed, one random tap inside the field brings it up, then continue on the backspace key.
 
@@ -115,11 +115,13 @@ A page an attended app opened is not a passage, even when its package is Chrome.
 
 ## Typing
 
-On a physical model and on a virtual one, in Play and in an attended app, each character is a tap on the key that is on the screen. That includes email, password, a verification code, a name, a username, a phone number, and an SMS code. The keyboard stays up, the same way for both: `dumpsys input_method` must show `mInputShown=true` and the served view must be the field. If it is already closed, open it with one random tap inside the field. A dump does not close it, so do not tap the field after a dump. Do not press Back, tap outside the field, or send a key to open it. One finger press per character. The table below gives the key's center only so you know which key. The rectangle is about 47×60 around that center on a 540×1200 screen; scale it with `wm size`. Pick the press with the same formula as a button, inside that rectangle. Hold the key as in Press, then wait about 220–520 ms. Shift and ?123 take the longer gap in Press. Wait about 450–1150 ms before the checkmark. Do not aim at the center. Do not swipe a key. Do not tap Continue or the eye unless the user asked. To submit the field, tap the checkmark key. Digits are the top row after ?123, never key codes. Do not tap the navigation bar under the keyboard.
+On a physical model and on a virtual one, in Play and in an attended app, each character is a tap on the key that is on the screen. That includes email, password, a verification code, a name, a username, a phone number, and an SMS code. The keyboard stays up, the same way for both: `dumpsys input_method` must show `mInputShown=true` and the served view must be the field. If it is already closed, open it with one random tap inside the field. A dump does not close it, so do not tap the field after a dump. Do not press Back, tap outside the field, or send a key to open it. One finger press per character. Bright and Pixel 6 Pro each have their own table below. Pick the press inside that key's rectangle. Hold the key as in Press, then wait about 220–520 ms. Shift and ?123 take the longer gap in Press. Wait about 450–1150 ms before the submit key. Do not aim at the center. Do not swipe a key. Do not tap Continue or the eye unless the user asked. To submit the field, tap that model's submit key. Digits are the top row after ?123, never key codes. Do not tap the navigation bar under the keyboard.
 
-A physical model uses the Gboard layout below. A virtual model does not. Its keyboard can be a different size and a different arrangement. Take one screenshot and count the keys that are actually there, then pick a point inside each key yourself. Do not copy the physical coordinates onto a virtual screen, and do not hand the point to `action_tap`. If a tap does not produce the character, count again from a new screenshot. Do not insert the whole string.
+Use the table for the model on the screen. Bright coordinates on a Pixel miss the key. Pixel coordinates on a Bright miss the key. If the character that lands is not the character of that key, measure this screen again. Do not reuse the other model's table, and do not insert the whole string.
 
-The physical points were measured on Gboard (`com.google.android.inputmethod.latin`) in portrait on a 540×1200 screen. Scale them for another physical `wm size`: `x = round(px * width / 540)`, `y = round(py * height / 1200)`. Those letter keys are not in the accessibility tree, so a named tap cannot hit them. On that screen a key is about 47×60 around the center in the table. Pick the tap uniformly inside that rectangle. Nothing below y 1112: that is the navigation bar.
+### Bright
+
+Physical Bright, Gboard (`com.google.android.inputmethod.latin`), portrait, 540×1200, QWERTY. The table gives the key's center. The rectangle is about 47×60 around that center. Those letter keys are not in the accessibility tree, so a named tap cannot hit them. Scale for another physical screen with this same layout: `x = round(px * width / 540)`, `y = round(py * height / 1200)`. Nothing below y 1112: that is the navigation bar.
 
 Letters, top to bottom. The y values are the key centers.
 
@@ -133,6 +135,24 @@ Shift is the blue key at 42, 1004. Backspace is the arrow-box key at 496, 1004. 
 
 Digits are the top row after one tap on ?123 at 40, 1080. That row uses the same centers as q–p at y 852: 1 is q, 8 is i, 7 is u, 0 is p. Do not long-press a letter to reach its digit. Space is 295, 1084. Comma is 109, 1084. Period is 429, 1084. The checkmark is the light key at 496, 1084. That tap submits the field.
 
-Letter taps, one tap on ?123, then digit taps on that top row landed in the field. The rest of the grid is the same measurement. If a tap does not produce the character, take one screenshot and remeasure. Do not switch to inserting the whole string.
+Letter taps, one tap on ?123, then digit taps on that top row landed in the field. The rest of the grid is the same measurement.
 
-How to count keys on a screenshot. A white key is RGB at least 248 and wider than 18 px. Ten keys in a row are q–p or 1–0. Nine are a–l. Seven are z–m. The x center is the middle of that blob. The y center is the middle of the white run on the side of the key: the glyph is dark and splits a column through the middle. ?123 is the light-blue key at the lower left, above the navigation icons.
+### Pixel 6 Pro
+
+Virtual Pixel 6 Pro, Gboard, portrait, 1440×3120, AZERTY, locale fr_FR. Rectangles are screen pixels, `[left, right)` by `[top, bottom)`. Pick any pixel inside the rectangle. This virtual host doubles an input-channel point, so send half of the picked screen pixel. Do not send the screen pixel itself.
+
+A line through the letter glyph splits the white key, and the middle of that fragment is the neighboring key. These rectangles are the white key body, measured off the glyph. The first row is a z e r t y u i o p. The second row is q s d f g h j k l m. The white keys on the third row are w x c v b n '.
+
+First row, y 2126–2290, left to right: a 55–170, z 190–305, e 325–440, r 460–575, t 595–710, y 730–845, u 865–980, i 1000–1115, o 1135–1250, p 1270–1385.
+
+Second row, y 2332–2496, the same x edges: q, s, d, f, g, h, j, k, l, m.
+
+Third row, y 2538–2702: shift 55–237, w 257–372, x 392–507, c 527–642, v 662–777, b 797–912, n 932–1047, ' 1067–1182, backspace 1202–1385.
+
+Bottom row, y 2744–2910: ?123 79–213, comma 257–372, emoji 392–507, space 527–1047, period 1067–1182, submit arrow 1226–1361. The submit key on this keyboard is an arrow, not the Bright checkmark.
+
+Digits are that first row after one tap on ?123: 1 is a, 2 is z, 3 is e, 4 is r, 5 is t, 6 is y, 7 is u, 8 is i, 9 is o, 0 is p. @ is the q rectangle on that symbol page. The key that returns to letters is the same ?123 rectangle. Do not long-press a letter to reach its digit. 0, 5, and @ landed from those rectangles.
+
+### A model that is not listed
+
+Count the keys on a screenshot of that screen. A white key is RGB at least 248 and wider than 18 px. The x edges are the white run above or below the glyph. The glyph is dark and splits a line through the middle of the key. Do not take the center of a fragment between letter strokes. On the Bright QWERTY keyboard, ten keys in a row are q–p or 1–0, nine are a–l, and seven are z–m. Those labels are not the Pixel rows. ?123 is the light-blue key at the lower left, above the navigation icons.
