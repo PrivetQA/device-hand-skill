@@ -54,6 +54,18 @@ The stroke does not cross the whole path you were given. Its length changes ever
 
 A date wheel uses this same stroke on the wheel. So does every other swipe. Do not use `input swipe` for one.
 
+## Two fingers
+
+A crop on a photo uses two fingers. One finger does not change the frame. Both fingers down in the first message, then a short spread, does not change it.
+
+The spread that changes the frame puts finger 1 down alone, then a message with both fingers down, waits about 160–280 ms, and moves the fingers apart over about a second with the same minimum-jerk samples. It holds, lifts finger 2 in a message that contains only that finger, then lifts finger 1 the same way. Each picture gets its own angle and its own distance. The fingers spread around the face, so the face stays in the frame and comes closer. They stop about a fifth short of a spread that fills the frame with the figure. On a virtual Pixel the points are half the screen pixel, the same as a one-finger press.
+
+## When the hand does not move the card
+
+On the Bumble People card, this stroke and `action.scroll` do not vote and do not scroll the profile. That scroll and that vote are the fast `input swipe` in the bumble skill.
+
+In Recents, a hand drag can leave the Bumble card where it is. A system `input swipe` up the middle of that card dismisses it. Do not force-stop the app.
+
 The message has only `x`, `y`, and `down`. It has no pressure and no contact size, so the phone does not receive a fingertip ellipse. A real finger on a 540×1200 screen would cover about 8–11 mm along the stroke and 6–8 mm across, roughly 65–90 by 50–65 px. Android pressure, on a 0–1 scale, would be about 0.3 at contact, about 0.5 in the middle, and about 0.2 at the lift. Do not add those fields until the host reads them.
 
 ## Back
@@ -139,7 +151,7 @@ Letter taps, one tap on ?123, then digit taps on that top row landed in the fiel
 
 ### Pixel 6 Pro
 
-Virtual Pixel 6 Pro, Gboard, portrait, 1440×3120, AZERTY, locale fr_FR. Rectangles are screen pixels, `[left, right)` by `[top, bottom)`. Pick any pixel inside the rectangle. This virtual host doubles an input-channel point, so send half of the picked screen pixel. Do not send the screen pixel itself.
+Virtual Pixel 6 Pro, Gboard, portrait, 1440×3120, French AZERTY. The rectangles below are that keyboard. They are the same when the device locale is English EU and French was added as the keyboard. Rectangles are screen pixels, `[left, right)` by `[top, bottom)`. Pick any pixel inside the rectangle. This virtual host doubles an input-channel point, so send half of the picked screen pixel. Do not send the screen pixel itself.
 
 A line through the letter glyph splits the white key, and the middle of that fragment is the neighboring key. These rectangles are the white key body, measured off the glyph. The first row is a z e r t y u i o p. The second row is q s d f g h j k l m. The white keys on the third row are w x c v b n '.
 
